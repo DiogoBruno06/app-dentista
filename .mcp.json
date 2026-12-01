@@ -2,7 +2,7 @@
   "mcpServers": {
     "graphify": {
       "type": "http",
-      "url": "https://api.graphify.com/mcp"
+      "url": "https://api.graphify.com/mcp?repo=DiogoBruno06/app-dentista"
     }
   }
 }
