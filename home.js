@@ -1,17 +1,32 @@
-// Tela inicial, tela de anotações e navegação por #atlas / #notas. Não depende do modelo 3D.
+// Tela inicial, tela de anotações e navegação por #atlas / #notas / #questoes. Não depende do modelo 3D.
 import { CATS, ITEMS } from './data.js';
 import { notes, onNotes, noteCount } from './notes.js';
+import { quizSummary } from './quiz.js';
 
 const $ = s => document.querySelector(s);
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+// Tema claro/escuro: o toque grava a escolha; sem escolha gravada, acompanha o sistema.
+const root = document.documentElement, darkMq = matchMedia('(prefers-color-scheme: dark)');
+const themeMeta = document.querySelector('meta[name=theme-color]');
+function setTheme(t, save) {
+  root.dataset.theme = t;
+  if (themeMeta) themeMeta.content = t === 'dark' ? '#0d1318' : '#eef1f3';
+  for (const b of document.querySelectorAll('.tema')) b.setAttribute('aria-label', t === 'dark' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro');
+  if (save) try { localStorage.setItem('atlas-tema', t); } catch {}
+}
+setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
+for (const b of document.querySelectorAll('.tema')) b.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+darkMq.addEventListener('change', e => { let saved = null; try { saved = localStorage.getItem('atlas-tema'); } catch {} if (!saved) setTheme(e.matches ? 'dark' : 'light', false); });
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function route() {
   const h = location.hash.replace('#', '');
-  const view = h === 'atlas' ? 'atlas' : h === 'notas' ? 'notes' : 'home';
+  const view = h === 'atlas' ? 'atlas' : h === 'notas' ? 'notes' : h === 'questoes' ? 'quiz' : 'home';
   document.body.dataset.view = view;
   if (view === 'atlas') window.dispatchEvent(new Event('atlas:show'));
   if (view === 'notes') renderNotes();
+  if (view === 'quiz') window.dispatchEvent(new Event('quiz:show'));
   if (view === 'home') renderCount();
   window.scrollTo(0, 0);
 }
@@ -19,6 +34,7 @@ addEventListener('hashchange', route);
 
 function renderCount() {
   const n = noteCount();
+  $('#homeQuiz').textContent = quizSummary();
   $('#homeCount').textContent = n ? `${n} ${n === 1 ? 'estrutura anotada' : 'estruturas anotadas'}` : 'Nenhuma anotação ainda';
 }
 
@@ -63,5 +79,11 @@ function showHero(url) {
 }
 if (window.__atlasHero) showHero(window.__atlasHero);
 addEventListener('atlas:hero', e => showHero(e.detail));
+
+// Abas que rolam de lado também rolam com a roda do mouse.
+for (const t of document.querySelectorAll('.tabs')) t.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || t.scrollWidth <= t.clientWidth) return;
+  t.scrollLeft += e.deltaY; e.preventDefault();
+}, { passive: false });
 
 route();

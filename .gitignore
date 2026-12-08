@@ -1,0 +1,4 @@
+# Arquivos locais de cada máquina
+.claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/hook.cache.json
