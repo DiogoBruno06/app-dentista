@@ -1,5 +1,4 @@
-import { InstrumentSans_400Regular, InstrumentSans_500Medium, InstrumentSans_600SemiBold } from '@expo-google-fonts/instrument-sans';
-import { Newsreader_400Regular_Italic, Newsreader_500Medium } from '@expo-google-fonts/newsreader';
+import { Geist_400Regular, Geist_500Medium, Geist_600SemiBold } from '@expo-google-fonts/geist';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -12,7 +11,7 @@ import { usePalette } from '@/ui/theme';
 
 export default function Root() {
   const c = usePalette();
-  const [fonts] = useFonts({ Newsreader_500Medium, Newsreader_400Regular_Italic, InstrumentSans_400Regular, InstrumentSans_500Medium, InstrumentSans_600SemiBold });
+  const [fonts] = useFonts({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold });
   useEffect(() => { loadNotes(); }, []);
   if (!fonts) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (

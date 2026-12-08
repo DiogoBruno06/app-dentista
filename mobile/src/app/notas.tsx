@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: 2, marginBottom: 12, marginLeft: -10 },
   icon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 22 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 46, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 12, marginBottom: 4 },
-  item: { borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, padding: 14, gap: 6 },
+  item: { borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, padding: 14, gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4 },
-  cta: { flexDirection: 'row', alignItems: 'center', minHeight: 60, borderRadius: 16, paddingHorizontal: 18, marginTop: 8 },
+  cta: { flexDirection: 'row', alignItems: 'center', minHeight: 60, borderRadius: 20, paddingHorizontal: 18, marginTop: 8 },
 });

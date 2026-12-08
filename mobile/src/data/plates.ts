@@ -8,10 +8,16 @@ export const PLATES: Record<string, { title: string; src: number }> = {
   Gray777: { title: 'Nervos da órbita (nervo oftálmico), vista lateral', src: require('../../assets/gray/Gray777.png') },
   Gray778: { title: 'Distribuição dos nervos maxilar e mandibular', src: require('../../assets/gray/Gray778.png') },
   Gray788: { title: 'Esquema do nervo facial e suas comunicações', src: require('../../assets/gray/Gray788.png') },
+  Gray385: { title: 'Músculos do pescoço, vista lateral', src: require('../../assets/gray/Gray385.png') },
+  Gray507: { title: 'Artéria carótida externa e seus ramos', src: require('../../assets/gray/Gray507.png') },
+  Gray508: { title: 'Artérias da face e do couro cabeludo', src: require('../../assets/gray/Gray508.png') },
+  Gray511: { title: 'Esquema dos ramos da artéria maxilar', src: require('../../assets/gray/Gray511.png') },
+  Gray513: { title: 'Artérias carótida interna e vertebral, lado direito', src: require('../../assets/gray/Gray513.png') },
 };
-const FOR: Record<string, string> = { orbicular_boca: 'Gray381', bucinador: 'Gray381', levantador_angulo: 'Gray381', depressor: 'Gray381', facial: 'Gray788', temporal: 'Gray382', disco: 'Gray311', pterigoideo_lateral: 'Gray311', v1: 'Gray777' };
-const CAT: Record<string, string> = { face: 'Gray378', mast: 'Gray378', atm: 'Gray309', trig: 'Gray778' };
+const FOR: Record<string, string> = { orbicular_boca: 'Gray381', bucinador: 'Gray381', levantador_angulo: 'Gray381', depressor: 'Gray381', facial: 'Gray788', temporal: 'Gray382', disco: 'Gray311', pterigoideo_lateral: 'Gray311', v1: 'Gray777',
+  art_facial: 'Gray508', art_temporal_superficial: 'Gray508', art_occipital: 'Gray508', art_maxilar: 'Gray511', art_alveolar_inferior: 'Gray511', art_carotida_interna: 'Gray513', art_oftalmica: 'Gray513' };
+const CAT: Record<string, string> = { face: 'Gray378', mast: 'Gray378', atm: 'Gray309', trig: 'Gray778', supra: 'Gray385', art: 'Gray507' };
 export function plateFor(id: string, cat: string) {
   const key = FOR[id] || CAT[cat];
-  return { key, ...PLATES[key] };
+  return key ? { key, ...PLATES[key] } : null;
 }
