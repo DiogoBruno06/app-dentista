@@ -1,0 +1,28 @@
+# Gera o projeto do Xcode: no Mac, `brew install xcodegen` e depois `xcodegen` nesta pasta.
+name: AtlasDaFace
+options:
+  bundleIdPrefix: com.atlasdaface
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  AtlasDaFace:
+    type: application
+    platform: iOS
+    sources:
+      - path: AtlasDaFace
+      - path: ../../shared/atlas-data.json
+      - path: ../../assets/head.json
+      - path: ../../assets/skin.json
+      - path: ../../assets/fotos
+        type: folder
+      - path: ../../assets/gray
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.atlasdaface.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Atlas da face"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
