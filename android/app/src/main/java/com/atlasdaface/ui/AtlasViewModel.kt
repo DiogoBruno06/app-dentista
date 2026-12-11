@@ -31,7 +31,7 @@ class AtlasViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 atlas = loadAtlas(app)
                 val json = app.assets.open("head.json").bufferedReader().use { it.readText() }
-                renderer = AtlasRenderer(Meshes.load(json, lite = true)) // celular: uma subdivisão a menos
+                renderer = AtlasRenderer(Meshes.load(json, lite = true) + Meshes.extras(app.assets.open("extras.json").bufferedReader().use { it.readText() })) // celular: uma subdivisão a menos
             } catch (e: Throwable) { error = e.message ?: e.toString() }
         }
     }

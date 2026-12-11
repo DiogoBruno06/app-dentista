@@ -53,6 +53,17 @@ object Meshes {
         return out
     }
 
+    /** Peças desenhadas à mão (músculos do pescoço e dos olhos), geradas por tools/export-extras.mjs. */
+    fun extras(json: String): List<Mesh> {
+        val root = JSONObject(json); val out = ArrayList<Mesh>()
+        for (name in root.keys()) {
+            val g = root.getJSONObject(name); val pa = g.getJSONArray("pos"); val ia = g.getJSONArray("idx")
+            val pos = FloatArray(pa.length()) { pa.getDouble(it).toFloat() }; val idx = IntArray(ia.length()) { ia.getInt(it) }
+            out.add(Mesh(name.substringBefore('|'), name.substringAfter('|', "0").toInt(), pos, normals(pos, idx), idx))
+        }
+        return out
+    }
+
     /** (subdivisões, passos de Taubin) de cada peça, ou null se ela fica como veio. */
     private fun plan(key: String, v: Int, own: Boolean, lite: Boolean): Pair<Int, Int>? = when {
         own || SKIP.matches(key) -> null

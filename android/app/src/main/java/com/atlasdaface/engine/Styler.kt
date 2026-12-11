@@ -7,7 +7,7 @@ import com.atlasdaface.data.Item
 /** Decide o que aparece e com que cor, para a aba atual e a estrutura escolhida. */
 object Styler {
     // Cor de cada aba no COLORS do atlas, quando a peça não tem cor própria.
-    private val CAT_COLOR = mapOf("face" to "face", "mast" to "mast", "atm" to "disco", "trig" to "nerve", "supra" to "supra", "art" to "artery", "lingua" to "lingua", "dentes" to "teeth")
+    private val CAT_COLOR = mapOf("face" to "face", "mast" to "mast", "atm" to "disco", "trig" to "nerve", "supra" to "supra", "art" to "artery", "lingua" to "lingua", "dentes" to "teeth", "pescoco" to "mast")
 
     fun rgb(hex: String): FloatArray { val c = Color.parseColor(hex); return floatArrayOf(Color.red(c) / 255f, Color.green(c) / 255f, Color.blue(c) / 255f) }
 
