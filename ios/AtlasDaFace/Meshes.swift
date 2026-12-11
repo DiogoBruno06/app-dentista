@@ -53,6 +53,19 @@ enum MeshLoader {
         return out
     }
 
+    /// Peças desenhadas à mão (músculos do pescoço e dos olhos), geradas por tools/export-extras.mjs.
+    static func extras(url: URL) throws -> [Mesh] {
+        guard let root = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: [NSNumber]]] else { throw CocoaError(.fileReadCorruptFile) }
+        return root.keys.sorted().map { name in
+            let g = root[name]!
+            let parts = name.split(separator: "|", maxSplits: 1)
+            let pos = g["pos"]!.map { $0.floatValue }, idx = g["idx"]!.map { $0.uint32Value }
+            let m = Mesh(key: String(parts[0]), side: Int(parts.last ?? "0") ?? 0, pos: pos, idx: idx)
+            m.nrm = normals(pos, idx)
+            return m
+        }
+    }
+
     /// (subdivisões, passos de Taubin) de cada peça, ou nil se ela fica como veio.
     private static func plan(_ key: String, _ v: Int, _ own: Bool, _ lite: Bool) -> (div: Int, iters: Int)? {
         if own || match(skip, key) { return nil }

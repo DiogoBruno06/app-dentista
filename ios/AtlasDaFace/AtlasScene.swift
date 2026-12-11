@@ -87,7 +87,7 @@ final class AtlasScene {
 
 /// Decide o que aparece e com que cor, para a aba atual e a estrutura escolhida.
 enum Styler {
-    private static let catColor = ["face": "face", "mast": "mast", "atm": "disco", "trig": "nerve", "supra": "supra", "art": "artery", "lingua": "lingua", "dentes": "teeth"]
+    private static let catColor = ["face": "face", "mast": "mast", "atm": "disco", "trig": "nerve", "supra": "supra", "art": "artery", "lingua": "lingua", "dentes": "teeth", "pescoco": "mast"]
 
     static func compute(atlas: Atlas, meshes: [Mesh], cat catId: String, selected: Item?) -> [PieceStyle?] {
         let cat = atlas.cat(catId)

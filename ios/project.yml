@@ -11,6 +11,7 @@ targets:
     sources:
       - path: AtlasDaFace
       - path: ../../shared/atlas-data.json
+      - path: ../../shared/extras.json
       - path: ../../assets/head.json
       - path: ../../assets/skin.json
       - path: ../../assets/fotos

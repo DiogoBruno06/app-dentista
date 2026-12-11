@@ -19,7 +19,8 @@ struct Locate { let targetId: String; var result: String? = nil; var ok: Bool? =
             do {
                 let atlas = try Atlas.load()
                 guard let url = Bundle.main.url(forResource: "head", withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
-                let meshes = try MeshLoader.load(url: url, lite: true) // celular: uma subdivisão a menos
+                var meshes = try MeshLoader.load(url: url, lite: true)
+                if let ex = Bundle.main.url(forResource: "extras", withExtension: "json") { meshes += try MeshLoader.extras(url: ex) } // celular: uma subdivisão a menos
                 await MainActor.run { self.atlas = atlas; self.scene = AtlasScene(meshes: meshes) }
             } catch { await MainActor.run { self.error = error.localizedDescription } }
         }
