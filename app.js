@@ -109,7 +109,7 @@ for (const g of B.teethU) boneMeshes.push(addMesh(g, teethMat, root));
 // Some nas abas em que atrapalha a vista (ATM e dentes, vistas de perto).
 const neckMeshes = [...B.neck.map(g => addMesh(g, boneMat, root)), ...B.larynx.map(g => addMesh(g, cartMat, root))];
 boneMeshes.push(...neckMeshes);
-const NO_NECK = new Set(['atm', 'dentes']);
+const NO_NECK = new Set(['atm', 'dentes', 'olhos']);
 // Tronco (costelas, esterno, coluna torácica e lombar): só nas abas dos sistemas do corpo e em "Tudo", sem sombra.
 const trunkMeshes = B.trunk.map(g => { const me = addMesh(g, boneMat, root); me.castShadow = me.receiveShadow = false; return me; });
 boneMeshes.push(...trunkMeshes);
@@ -147,7 +147,7 @@ function colorFor(key) {
   if (BONE_KEYS.has(key)) return isTooth(key) ? COLORS.teeth : COLORS[key] || COLORS.bone;
   if (COLORS[key]) return COLORS[key];
   const c = keyCat[key];
-  return c === 'trig' ? COLORS.nerve : c === 'mast' ? COLORS.mast : c === 'art' ? COLORS.artery : c === 'supra' ? COLORS.supra : c === 'lingua' ? COLORS.mast : COLORS.face;
+  return c === 'trig' ? COLORS.nerve : c === 'mast' ? COLORS.mast : c === 'art' ? COLORS.artery : c === 'supra' ? COLORS.supra : c === 'lingua' || c === 'pescoco' ? COLORS.mast : COLORS.face;
 }
 const mats = {}, meshesByKey = {}, pickables = [];
 for (const p of A.parts) {
@@ -257,6 +257,8 @@ const currentItems = () => state.cat === 'all' ? CATS.filter(c => c.id !== 'all'
 let accent = new THREE.Color(CAT.face.accent);
 
 const ATM_CTX = new Set(['condilo', 'fossa', 'eminencia', 'disco']);
+// Olhos: o globo fica à vista (e os músculos na frente dele) como referência quando uma ficha está aberta.
+const EYE_CTX = new Set(['globo', 'iris', 'pupila']);
 const ATM_SURF = new Set(['condilo', 'fossa', 'eminencia']);
 // Cor própria da peça (TINTS), só dentro da sua aba.
 const tintOf = (k, u) => u.tint && keyCat[k] === state.cat ? u.tint : null;
@@ -300,7 +302,7 @@ function applyTargets() {
       // Nervos do dente selecionado: aparecem mesmo fora da aba Trigêmeo.
       u.op = 1; u.em = 0.15;
     } else {
-      u.op = !inCat(k) || (jawAnim && (k === 'capsula' || k === 'ligamento')) ? 0 : sel && !on ? (state.cat === 'atm' ? (ATM_CTX.has(k) ? 0.5 : 0.2) : 0.06) : !sel && keyItem[k]?.veil != null ? keyItem[k].veil : 1;
+      u.op = !inCat(k) || (jawAnim && (k === 'capsula' || k === 'ligamento')) ? 0 : sel && !on ? (state.cat === 'atm' ? (ATM_CTX.has(k) ? 0.5 : 0.2) : state.cat === 'olhos' && EYE_CTX.has(k) ? 0.85 : 0.06) : !sel && keyItem[k]?.veil != null ? keyItem[k].veil : 1;
       u.em = on ? 0.1 : 0;
     }
   }

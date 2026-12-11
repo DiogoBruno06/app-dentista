@@ -398,7 +398,7 @@ const PLATES = {
 };
 const PLATE_FOR = { orbicular_boca: 'Gray381', bucinador: 'Gray381', levantador_angulo: 'Gray381', depressor: 'Gray381', facial: 'Gray788', temporal: 'Gray382', disco: 'Gray311', pterigoideo_lateral: 'Gray311', v1: 'Gray777',
   art_facial: 'Gray508', art_temporal_superficial: 'Gray508', art_occipital: 'Gray508', art_maxilar: 'Gray511', art_alveolar_inferior: 'Gray511', art_carotida_interna: 'Gray513', art_oftalmica: 'Gray513' };
-const PLATE_CAT = { face: 'Gray378', mast: 'Gray378', atm: 'Gray309', trig: 'Gray778', supra: 'Gray385', art: 'Gray507' };
+const PLATE_CAT = { face: 'Gray378', mast: 'Gray378', atm: 'Gray309', trig: 'Gray778', supra: 'Gray385', pescoco: 'Gray385', olhos: 'Gray777', art: 'Gray507' };
 const plateFor = it => PLATE_FOR[it.id] || PLATE_CAT[it.cat] || null;
 
 export { CLIPS, VIDEOS, EXTRA, videosFor, PHOTO, photosFor, YT, ytUrl, PLATES, plateFor };

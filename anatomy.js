@@ -267,5 +267,55 @@ export function buildAnatomy(geos) {
     }
   }
 
+  // Pescoço e olhos: o Z-Anatomy deste modelo não traz esses músculos; são feixes esquemáticos desenhados sobre os marcos ósseos
+  // (mastoide, esterno, clavícula, vértebras, occipital, órbita), como o bucinador e os músculos da língua.
+  const sph = (c, r, sz = 1) => { const g = new THREE.SphereGeometry(r, 28, 20); return { pos: [...g.attributes.position.array].map((v, i) => i % 3 === 2 ? v * sz + c.z : v + [c.x, c.y, 0][i % 3]), idx: [...g.index.array] }; };
+  const P = (x, y, z) => v3(x, y, z);
+  for (const s of SIDES) {
+    // Pescoço. Landmarks: mastoide (0,39 -0,33 -0,17), incisura jugular (0,05 -1,76 0,25), clavícula (0,25..0,85 -1,66), occipital (0 -0,12 -0,95).
+    add('esternocleido', s, mergeList([
+      band([P(s * 0.4, -0.34, -0.17), P(s * 0.37, -0.75, 0.0), P(s * 0.22, -1.3, 0.2), P(s * 0.07, -1.74, 0.25)], 0.032, 0.014), // cabeça esternal
+      band([P(s * 0.41, -0.36, -0.15), P(s * 0.4, -0.8, 0.04), P(s * 0.34, -1.35, 0.2), P(s * 0.26, -1.68, 0.2)], 0.026, 0.01), // cabeça clavicular
+    ]));
+    add('trapezio', s, mergeList([
+      [P(s * 0.03, -0.14, -0.98), P(s * 0.3, -0.5, -0.9), P(s * 0.52, -1.1, -0.62), P(s * 0.8, -1.6, -0.3)], // fibras descendentes: occipital → clavícula e acrômio
+      [P(s * 0.01, -0.7, -0.76), P(s * 0.35, -1.1, -0.74), P(s * 0.62, -1.5, -0.5), P(s * 0.88, -1.62, -0.36)],
+      [P(s * 0.01, -1.3, -0.98), P(s * 0.3, -1.5, -0.86), P(s * 0.62, -1.62, -0.6), P(s * 0.9, -1.64, -0.4)],
+    ].map(l => band(l, 0.07, 0.014))));
+    add('escalenos', s, mergeList([
+      band([P(s * 0.27, -0.86, -0.1), P(s * 0.25, -1.3, 0.04), P(s * 0.2, -1.64, 0.12)], 0.024, 0.014), // anterior
+      band([P(s * 0.32, -0.88, -0.22), P(s * 0.32, -1.3, -0.08), P(s * 0.3, -1.66, 0.02)], 0.03, 0.016), // médio
+      band([P(s * 0.34, -0.92, -0.32), P(s * 0.37, -1.3, -0.24), P(s * 0.42, -1.62, -0.14)], 0.02, 0.012), // posterior
+    ]));
+    add('platisma', s, mergeList(range(6).map(i => {
+      const x = s * (0.1 + i * 0.07);
+      return band([P(x * 1.1, -0.74 - 0.02 * i, 0.5 - 0.06 * i), P(x * 1.12, -1.15, 0.3 - 0.02 * i), P(x * 1.4, -1.66, 0.12 - 0.06 * i)], 0.026, 0.004);
+    })));
+    // Infra-hióideos: do hioide e da cartilagem tireóidea ao esterno e à escápula.
+    add('esterno_hioideo', s, mergeList([band([P(s * 0.05, -0.85, 0.2), P(s * 0.06, -1.3, 0.2), P(s * 0.06, -1.74, 0.25)], 0.014, 0.006)]));
+    add('esternotireoideo', s, mergeList([band([P(s * 0.075, -1.0, 0.16), P(s * 0.08, -1.4, 0.19), P(s * 0.08, -1.74, 0.23)], 0.016, 0.006)]));
+    add('tireo_hioideo', s, mergeList([band([P(s * 0.11, -0.86, 0.14), P(s * 0.1, -0.93, 0.15), P(s * 0.09, -1.02, 0.15)], 0.014, 0.006)]));
+    add('omo_hioideo', s, mergeList([
+      band([P(s * 0.15, -0.86, 0.14), P(s * 0.27, -1.1, 0.17), P(s * 0.38, -1.36, 0.12)], 0.008, 0.005), // ventre superior
+      band([P(s * 0.38, -1.36, 0.12), P(s * 0.55, -1.52, -0.08), P(s * 0.76, -1.62, -0.4)], 0.01, 0.005), // ventre inferior
+    ]));
+
+    // Olho: globo no centro da órbita; músculos extrínsecos do ápice da órbita (anel tendíneo comum) ao globo.
+    const G = P(s * 0.31, 0.11, 0.52), R = 0.095, A = P(s * 0.2, 0.12, 0.2);
+    const on = (ax, ay, deg) => { const t = deg * Math.PI / 180; return P(G.x + s * ax * R * 1.04 * Math.sin(t), G.y + ay * R * 1.04 * Math.sin(t), G.z + R * 1.04 * Math.cos(t)); };
+    const side = (ox, oy) => A.clone().lerp(G, 0.55).add(P(s * ox, oy, 0));
+    add('globo', s, mergeList([sph(G, R)]));
+    add('iris', s, mergeList([sph(P(G.x, G.y, G.z + R * 0.93), R * 0.43, 0.28)]));
+    add('pupila', s, mergeList([sph(P(G.x, G.y, G.z + R * 0.99), R * 0.17, 0.4)]));
+    add('reto_superior', s, mergeList([band([A.clone().add(P(0, 0.015, 0)), side(0, 0.1), on(0, 1, 52)], 0.006, 0.017)]));
+    add('reto_inferior', s, mergeList([band([A.clone().add(P(0, -0.015, 0)), side(0, -0.1), on(0, -1, 52)], 0.006, 0.017)]));
+    add('reto_medial', s, mergeList([band([A.clone().add(P(-s * 0.012, 0, 0)), side(-0.1, 0), on(-1, 0, 52)], 0.017, 0.006)]));
+    add('reto_lateral', s, mergeList([band([A.clone().add(P(s * 0.012, 0, 0)), side(0.1, 0), on(1, 0, 52)], 0.017, 0.006)]));
+    const troc = P(s * 0.2, 0.2, 0.58);
+    add('obliquo_superior', s, mergeList([band([A.clone().add(P(-s * 0.012, 0.022, 0)), P(s * 0.17, 0.19, 0.4), troc, P(G.x - s * 0.02, G.y + 0.11, G.z + 0.05), P(G.x + s * 0.045, G.y + 0.075, G.z - 0.045)], 0.008, 0.008)]));
+    add('obliquo_inferior', s, mergeList([band([P(s * 0.2, G.y - 0.09, 0.6), P(G.x - s * 0.03, G.y - 0.12, G.z + 0.04), P(G.x + s * 0.03, G.y - 0.12, G.z - 0.03), P(G.x + s * 0.08, G.y - 0.07, G.z - 0.062)], 0.012, 0.007)]));
+    add('levantador_palpebra', s, mergeList([band([A.clone().add(P(0, 0.035, 0)), P(G.x, G.y + 0.13, G.z - 0.12), P(G.x, G.y + 0.145, G.z + 0.04), P(G.x, G.y + 0.12, G.z + 0.145)], 0.005, 0.026)]));
+  }
+
   return { parts, bones, pivot, condyles: C };
 }

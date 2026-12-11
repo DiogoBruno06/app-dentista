@@ -544,3 +544,29 @@ body[data-locate] .locate {
 .tissues li { display: flex; align-items: center; gap: 7px; padding: 5px 11px 5px 8px; border-radius: 999px; background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: var(--shadow); font-size: 12.5px; font-weight: 500; color: var(--ink); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .tissues i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14); }
 @media (min-width: 900px) { .tissues { bottom: 9%; } }
+
+/* ---------- Camada de movimento dos botões ----------
+   Referência de sensação: apple.com (material translúcido, subida mínima no hover, afundar no toque).
+   Só transform, cor e sombra; o ponteiro fino sobe 1px, o dedo afunda 3%. Sem movimento com "reduzir movimento". */
+.go, .go-main, .qz-btn, .qz-next, .lc-main, .lc-btn, .lc-x, .play, .chip, .vbtn, .ghost, .icon, .nv-item, .qz-opt,
+.qz-themes button, .qz-sizes button, .qz-grid button, .seg button, .tabs button, .qz-mode button {
+  transition: transform 170ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 220ms var(--ease-out);
+}
+.vbtn:not([aria-pressed=true]) {
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  -webkit-backdrop-filter: saturate(1.7) blur(16px); backdrop-filter: saturate(1.7) blur(16px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .go:hover, .qz-btn:hover:not(:disabled), .lc-btn:hover, .nv-item:hover, .qz-opt:hover:not(:disabled), .play:hover, .chip:hover, .vbtn:hover, .ghost:hover,
+  .qz-themes button:hover, .qz-sizes button:hover, .qz-grid button:hover { transform: translateY(-1px); }
+  .go-main:hover, .qz-next:hover, .lc-main:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--ink) 60%, transparent); }
+  .icon:hover { transform: scale(1.07); }
+  .seg button:hover:not([aria-pressed=true]), .tabs button:hover:not([aria-selected=true]), .qz-mode button:hover:not([aria-selected=true]) { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+}
+.go:active, .go-main:active, .qz-btn:active, .qz-next:active, .lc-main:active, .lc-btn:active, .lc-x:active, .play:active, .chip:active, .vbtn:active, .ghost:active, .icon:active,
+.nv-item:active, .qz-opt:active:not(:disabled), .qz-themes button:active, .qz-sizes button:active, .qz-grid button:active, .seg button:active, .tabs button:active { transform: scale(0.97); box-shadow: none; transition-duration: 70ms; }
+@media (prefers-reduced-motion: reduce) {
+  .go, .go-main, .qz-btn, .qz-next, .lc-main, .lc-btn, .lc-x, .play, .chip, .vbtn, .ghost, .icon, .nv-item, .qz-opt, .qz-themes button, .qz-sizes button, .qz-grid button, .seg button, .tabs button, .qz-mode button {
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease; transform: none !important; box-shadow: none !important;
+  }
+}
